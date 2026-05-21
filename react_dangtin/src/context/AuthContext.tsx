@@ -53,7 +53,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     checkToken();
   }, [checkToken]);
 
-  const login = useCallback(async (username, password) => {
+  const login = useCallback(async (username: string, password: string) => {
     try {
       const res = await api.login({ username, password });
       const data = res.data;
@@ -71,7 +71,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
-  const register = useCallback(async (username, password, email) => {
+  const register = useCallback(async (username: string, password: string, email: string) => {
     try {
       const res = await api.register({ username, password, email });
       const data = res.data;
@@ -96,7 +96,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIsAuthenticated(false);
   }, []);
 
-  const updateUser = useCallback(async (userData) => {
+  const updateUser = useCallback(async (userData: Partial<User>) => {
     if (!currentUser) return false;
     try {
       const res = await api.updateUser(currentUser._id, userData);
@@ -109,7 +109,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [currentUser]);
 
-  const applyForVerification = useCallback(async (requestText) => {
+  const applyForVerification = useCallback(async (requestText: string) => {
     try {
        await api.requestVerification({ requestText });
        await fetchProfile();
